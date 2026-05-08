@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    table, tr, td {
+        border: 1px solid black;
+        margin-top: 10px;
+    }
+
+    td.col,th.col{
+        width: 200px;
+        font-weight: bold;
+        text-align: center;
+        color: green;
+    }
+    button.update{
+        background-color: aquamarine;
+        color: black;
+
+    }
+
+    button.del{
+        background-color: red;
+        color: white;
+    }
+</style>
+<body>
+    <input type="text" id="search-name" placeholder="Nhập tên">
+    <button onclick="timKiem()">Tìm</button>
+    <table id="danh-sach" border="1" cellspacing="0" cellpadding="5">
+
+    </table>
+    <script>
+        // let duy = "Nam Duy";
+        // let truong = "Quang Trường";
+        // let hiep = "Hiệp";
+        // document.write(duy + "<br>");
+        // document.write(truong + "<br>");
+        // document.write(hiep + "<br>");
+        // let arr = [];
+        // let arr1 = new Array();
+        // let C0326L1 = ["Nam Duy", "Quang Trường", "Hiệp"];
+        // let C0326L1 = []; //new Array();
+        // C0326L1[0] = "Nam Duy";
+        // C0326L1[1] = "Quang Trường";
+        // C0326L1[2] = "Hiệp";
+        // C0326L1[3] = "Kiều My";
+        // console.log(C0326L1.length);
+        // // C0326L1[4] = 1;
+        // console.log(C0326L1);
+        // // document.write(C0326L1 + "<br>");
+        // // Để duyệt 1 mảng sử dụng vòng lặp for
+        // // for(let i = 0; i < C0326L1.length; i++)
+        // for(let i = 0; i <= C0326L1.length - 1; i++){
+        //     if(i % 2 != 0){
+        //         document.write("Học viên thứ "+(i+1)+" là: " + C0326L1[i] + "<br>");
+        //     }
+        // }
+
+        // let j = 0;
+        // while(j < C0326L1.length){
+        //     document.write("Học viên thứ "+(j+1)+" là: " + C0326L1[j] + "<br>");
+        //     j++;
+        // }
+
+        // let str = "Nam Duy, Quang Trường, Hiệp";
+
+        let C0326L1 = ["Nam Duy", "Quang Trường", "Hiệp"];
+        let C0326L1Age = [18, 19, 20];
+
+        //Mảng 2 chiều - Mảng đa chiều - Mảng trong mảng
+        let students =[
+            ["Nam Duy", 18, "Hà Nội"],
+            ["Quang Trường", 19, "Huế"],
+            ["Hiệp", 20, "Hà Đông"],
+            ["Kiều My", 18, "TP HCM"],
+            ["Khánh Duy", 25, "Bắc Blink"],
+        ]
+        // students.push(["Ngọc Anh", 30, "Thanh Hoá"]);
+        // students.unshift(["Hoàng", 30, "Hà Tây"]);
+        // students.splice(1, 0, ["Hưng",20,"Hà Nội"]);
+        // students.splice(3,1);
+        students[1][0] = "Tô Quang"
+
+        console.log(students);
+        // students[students.length]  = ["Ngọc Anh", 30, "Thanh Hoá"];
+        // students[students.length]  = ["Hoàng", 30, "Thanh Hoá"];
+
+        // students[4] = ["Ngọc Anh", 30, "Thanh Hoá"];
+        // students[10] = ["Hoàng",21, "Đà Nẵng"];
+        // console.log(students[students.length-2]);
+        function timKiem(){
+            let search = document.getElementById("search-name").value;
+            for (let i = 0; i < students.length; i++) {
+                if(students[i][0].toLowerCase().match(search.toLowerCase())){
+                    console.log(students[i]);
+                }
+            }
+        }
+
+        function listStudent(){
+            let str = `<tr>
+                        <th>STT</th>
+                        <td class="col">Họ Tên</td>
+                        <th>Tuổi</th>
+                        <td class="col">Địa chỉ</td>
+                        <th colspan=2 >Hành động</th>
+                      </tr>`
+            // let str ="";
+            for (let i = 0; i < students.length; i++) {
+                str += `<tr>
+                        <th>${i+1}</th>
+                        <td>${students[i][0]}</td>
+                        <td>${students[i][1]}</td>
+                        <td>${students[i][2]}</td>
+                        <td><button class="update">Sửa</button></td>
+                        <td><button class="del">Xoá</button></td>
+                        
+                      </tr>`;
+            }
+            document.getElementById('danh-sach').innerHTML = str;
+        }
+         listStudent();
+        // Read: lấy ra phần tử mảng
+        //  Create: Thêm phần tử vào mảng: Thêm đầu, cuối, bất kỳ
+        // update: sửa phần tử trong mảng
+        // delete: xóa phần tử trong mảng
+        // CRUD
+
+
+
+        // let c = ["a","b","c","d"];
+        // console.log(c[0]);
+        // c[c.length] = "e";
+
+    </script>
+</body>
+</html>
+<!-- 
+In ra danh sách học viên lớp C0326L1
+- Biến: Một ô nhớ chứa dữ liệu
+- Mảng: Một mảng là một tập hợp các biến cùng kiểu dữ liệu
+ - Khai báo array: let arr = [];
+    - Tập hợp các biến: item: phần tử
+    index: chỉ số: i
+    value: giá trị: arrName[i]
+  -->
