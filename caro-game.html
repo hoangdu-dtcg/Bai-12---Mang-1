@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caro Game</title>
+</head>
+<style>
+    table{
+        /* border-collapse: collapse; */
+        margin-top: 20px;
+    }
+    td{
+        width: 40px;
+        height: 40px;
+        text-align: center;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 30px;
+
+    }
+</style>
+<body>
+    <input type="text" id="ngang" placeholder="Nhập số ô ngang" value="10">
+    <input type="text" id="doc" placeholder="Nhập số ô dọc" value="10">
+    <button id="btn" onclick="taoBanCo()">Tạo bảng</button>
+    <table id="caro" border="1px" cellspacing="0"></table>
+
+    <script>
+        let banCo = document.getElementById("caro");
+        // let turn = 1;
+        const PLAY_X  = "X";
+        const PLAY_O = "O";
+        let turn = PLAY_X;
+        let board  = [];
+
+        function taoBanCo(){
+            let ngang = +document.getElementById("ngang").value;
+            let doc = +document.getElementById("doc").value;
+            let str  = "";
+            for(let i = 0; i < ngang; i++){
+                board[i] = [];
+                str += "<tr>";
+                for(let j = 0; j < doc; j++){
+                    board[i][j] = "";
+                    str += `<td id="cell-${j}-${i}" onclick=clickCell(this)></td>`;
+                }
+                str += "</tr>";
+            }
+            banCo.innerHTML = str;
+            // console.log(board);
+        }
+        taoBanCo();
+        function clickCell(cell){ 
+            let toaDo = cell.id.split("-");
+            let x = toaDo[1];
+            let y = toaDo[2];
+            // console.log(x, y);
+            if(turn == PLAY_X){
+                cell.innerHTML = PLAY_X;
+                cell.style.color = "red";
+                turn = PLAY_O;
+            }else{
+                cell.innerHTML = PLAY_O;
+                cell.style.color = "blue";
+                turn = PLAY_X;
+            }
+            // console.log(board);
+            checkWin(x, y);
+        }
+
+        function checkWin(x, y){ 
+            // Check row
+            console.log(x,y)
+            let count = 1;
+        
+            console.log(+x+1,+y,layGiaTriToaDo(+x+1,+y));
+            let i1 = 1
+            while(layGiaTriToaDo(+x+i1,+y) == layGiaTriToaDo(x,y)){
+                count++;
+                i1++;
+            }
+            let i2 = 1;
+            while(layGiaTriToaDo(+x-i2,+y) == layGiaTriToaDo(x,y)){
+                count++;
+                i2++;
+            }
+
+            if(count >= 5){
+                console.log("Win");
+                return;
+            }
+            
+        }
+
+        function layGiaTriToaDo(x, y){
+            let id = "cell-" + x + "-" + y;
+            let cellValue = document.getElementById(id).innerHTML;
+            return cellValue;
+        }
+
+    </script>
+</body>
+</html>
+<!-- 
+Cờ caro:
+- Bước 1: Vẽ bàn cờ
+- Bước 2: Click vào ô
+- Bước 3: X, O theo lượt
+- Bước 4: Check thắng
+-->

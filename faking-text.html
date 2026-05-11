@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="ket-qua"></p>
+     <!-- <input type="text" id="result"> -->
+      <!-- <textarea name="" id="result"></textarea> -->
+
+    <script>
+        // let arr = ["Tôi","là","một","người","thông minh"];
+        let str = "Tôi là một người thông minh";
+        let arr = str.split(" ");
+        console.log(arr);
+        let count = 0;
+        window.addEventListener("keydown",checkKeyDown)
+        
+        function checkKeyDown(evt) { 
+            if(count == arr.length){
+                alert("Đã hiển thị hết");
+                return;
+            }
+            
+            count++;
+            let str = "";
+            for (let i = 0; i < count; i++) {
+                str += arr[i] + " ";
+            }
+            console.log(count)
+
+            document.getElementById("ket-qua").innerHTML = str;
+        }
+
+    </script>
+</body>
+</html>
